@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Is Colony Flow!? Ant Colony Color Sorting, Tips, and 1,842 Level Walkthroughs</title>
+    <meta
+      name="description"
+      content="Colony Flow! is a free ant colony color-sorting puzzle from ABI Games. Send worker ants to carry colored cubes into matching holes, mind the limited sorting space, and reveal pixel art. Browse 1,842 video walkthroughs at colony-flow.org."
+    />
+    <meta name="theme-color" content="#6d3bd4" />
+    <link rel="canonical" href="https://colony-flow.org/" />
+    <style>
+      :root {
+        --bg: #f7f4fe;
+        --card: #ffffff;
+        --ink: #241a3d;
+        --muted: #615477;
+        --brand: #6d3bd4;
+        --brand-dark: #4c249e;
+        --brand-soft: #e9defc;
+        --line: #e5dcf5;
+        --shadow: 0 6px 24px rgba(76, 36, 158, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.75;
+      }
+      a { color: var(--brand-dark); }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+      header.top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(247, 244, 254, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: 64px;
+      }
+      header.top .btn { white-space: nowrap; }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .logo span { background: var(--brand-soft); border-radius: 4px; padding: 0 6px; }
+      .btn {
+        display: inline-block;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--brand); color: #fff; box-shadow: var(--shadow); }
+      .btn-ghost { background: #fff; color: var(--brand-dark); border: 1px solid var(--line); }
+      .hero { text-align: center; padding: 64px 0 40px; }
+      .hero .kicker {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brand-dark);
+        background: var(--brand-soft);
+        border-radius: 999px;
+        padding: 4px 14px;
+        margin-bottom: 18px;
+      }
+      .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.25; margin: 0 0 16px; }
+      .hero p { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0 auto 28px; }
+      .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      section { padding: 32px 0; }
+      h2 { font-size: clamp(22px, 3.5vw, 30px); margin: 0 0 8px; }
+      .lead { color: var(--muted); margin: 0 0 24px; }
+      .grid { display: grid; gap: 16px; }
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+      .card h3 { margin: 0 0 8px; font-size: 17px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; }
+      .card .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; text-align: center; }
+      .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px; box-shadow: var(--shadow); }
+      .stat b { display: block; font-size: 22px; color: var(--brand-dark); }
+      .stat span { font-size: 14px; color: var(--muted); }
+      details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+      details summary { cursor: pointer; font-weight: 600; list-style: none; }
+      details summary::-webkit-details-marker { display: none; }
+      details summary::before { content: "+ "; color: var(--brand); font-weight: 700; }
+      details[open] summary::before { content: "- "; }
+      details p { margin: 10px 0 0; color: var(--muted); }
+      .cta {
+        background: linear-gradient(135deg, #3d1b7a, #7c4ddb);
+        border-radius: 18px;
+        padding: 36px 24px;
+        text-align: center;
+        color: #fff;
+        margin: 24px 0 8px;
+      }
+      .cta h2 { color: #fff; margin-bottom: 10px; }
+      .cta p { margin: 0 auto 22px; max-width: 620px; opacity: 0.95; }
+      .cta .btn { background: #fff; color: var(--brand-dark); }
+      footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+      footer a { color: var(--brand-dark); }
+      @media (max-width: 480px) {
+        header.top .btn { padding: 8px 12px; font-size: 13px; }
+        .logo { font-size: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="https://colony-flow.org/" target="_blank" rel="noopener">
+          🐜 Colony Flow! <span>Guide</span>
+        </a>
+        <a class="btn btn-primary" href="https://colony-flow.org/levels" target="_blank" rel="noopener">Solutions</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <div class="kicker">Ant colony color-sort puzzle · Free to play</div>
+        <h1>What Is Colony Flow!?<br />Send worker ants, sort colorful cubes, and reveal the pixel picture</h1>
+        <p>
+          Colony Flow! is a <strong>free mobile color-sorting puzzle</strong> from ABI Games.
+          Tap a cube stack to send a worker ant marching; the ant carries a colored cube along the
+          trail to the matching color hole. Clear every color and the pixel art underneath is
+          revealed. There is no timer and the controls are one tap, but limited sorting space makes
+          the order of your moves the real puzzle.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://colony-flow.org/" target="_blank" rel="noopener">Open the Colony Flow Guide →</a>
+          <a class="btn btn-ghost" href="https://colony-flow.org/levels" target="_blank" rel="noopener">Find a level solution</a>
+        </div>
+      </div>
+
+      <section>
+        <h2>Core gameplay: tap a stack, carry the cube, clear the color</h2>
+        <p class="lead">One finger does everything. The challenge comes from where each cube can be placed and how much room the colony has left.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Send a worker ant</h3>
+            <p>Every cube stack on the board is a small work order. Tap it and a worker ant marches out to pick up a cube.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>Match the color hole</h3>
+            <p>The ant carries the cube along the trail to the hole of the same color. A cube of another color cannot be deposited.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Clear the board, reveal the art</h3>
+            <p>Sort every color and the level is complete. The pixel picture underneath comes into view piece by piece.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Four habits that keep a colony run out of a dead end</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Count the colors before you tap</h3>
+            <p>A ten-second survey of the board tells you which colors have the longest trails and which holes are nearly full. Most restarts are caused by skipping this step.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>Leave sorting space open</h3>
+            <p>The colony only holds so many cubes at once. Filling every slot early leaves the next ant nowhere to stand, even when the color match is correct.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Finish a stack before opening a new one</h3>
+            <p>A half-emptied stack still occupies board space. Clear the group in front of the trail before spending moves on a color further along.</p>
+          </div>
+          <div class="card">
+            <div class="num">4</div>
+            <h3>Restart while the board is still simple</h3>
+            <p>If the remaining space cannot hold the next few cubes, a fresh start is faster than undoing your way out. The guide's own rule: four moves in with no plan, restart.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Features and game mechanics</h2>
+        <p class="lead">A relaxing one-tap sorter with a real planning layer: color matching, limited colony slots, and pixel art as the reward.</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>🐜 A working ant colony</h3>
+            <p>Worker ants are the animation and the mechanic. Each tap sends one ant to pick up a cube, so the board is always visibly busy.</p>
+          </div>
+          <div class="card">
+            <h3>🎨 Color matching first</h3>
+            <p>Cubes only go into the hole of their own color. A wrong-color move costs a slot without clearing anything, which is how most boards jam.</p>
+          </div>
+          <div class="card">
+            <h3>📦 Limited colony slots</h3>
+            <p>The colony holds a fixed number of cubes. Space is the second constraint after color, so a good move clears a cube and gives space back.</p>
+          </div>
+          <div class="card">
+            <h3>🖼️ Pixel art rewards</h3>
+            <p>Each mission hides a picture. As colors clear, animals, fruits, flowers, toys, rockets, and castles emerge in pixel form.</p>
+          </div>
+          <div class="card">
+            <h3>📈 Four difficulty tiers</h3>
+            <p>Boards are grouped as Beginner, Intermediate, Advanced, and Expert. Later missions add more colors and tighter sorting space.</p>
+          </div>
+          <div class="card">
+            <h3>⏳ No timer, play offline</h3>
+            <p>There is no clock and no move penalty. Once installed, the game plays without a connection, which suits short sessions and long waits equally.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Expert tips for a jammed colony board</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Work the trail inward</h3>
+            <p>Outer colors on the trail usually have a single obvious path. Clearing them first shortens the board and opens routes for the colors packed in the middle.</p>
+          </div>
+          <div class="card">
+            <h3>Treat one free slot as sacred</h3>
+            <p>A single open slot prevents most dead ends on harder boards. If the next ant needs it, plan the move that frees it before you tap anything else.</p>
+          </div>
+          <div class="card">
+            <h3>Do not finish a color just because you can</h3>
+            <p>Completing a hole early can strand a cube that only that hole could accept. Check the remaining cubes of that color before you close it out.</p>
+          </div>
+          <div class="card">
+            <h3>Learn the board, not just the move</h3>
+            <p>Video walkthroughs show the full starting layout as well as the tap sequence. Watch the first few taps, then copy the route from the same board.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Frequently asked questions</h2>
+        <details open>
+          <summary>How do you play Colony Flow!?</summary>
+          <p>Tap a cube stack to send a worker ant. The ant carries a colored cube along the trail to the matching color hole. Clear every color on the board to finish the level and reveal the hidden pixel art. There is no timer and no penalty for restarting, so moves can be planned at your own pace.</p>
+        </details>
+        <details>
+          <summary>Is Colony Flow! free?</summary>
+          <p>Yes. Colony Flow! is free to download on the App Store and Google Play. It is supported by ads and optional in-app purchases, but no payment is required to finish a level, and every guide page is free to read.</p>
+        </details>
+        <details>
+          <summary>How many levels does Colony Flow! have?</summary>
+          <p>The game ships with thousands of levels across four difficulty tiers: Beginner, Intermediate, Advanced, and Expert. The Colony Flow Guide currently publishes full video walkthroughs for <strong>1,842</strong> of them, spanning <strong>1,874</strong> level numbers, with new levels added weekly.</p>
+        </details>
+        <details>
+          <summary>Where can I find a level solution?</summary>
+          <p>Search your level number on the <a href="https://colony-flow.org/levels" target="_blank" rel="noopener">Colony Flow level library</a>, or jump to the block of 40 boards that contains it, from Levels 1–40 through Levels 1841–1880. Each level page has a full video walkthrough and a board breakdown.</p>
+        </details>
+        <details>
+          <summary>What is the measured board breakdown on each level page?</summary>
+          <p>For every covered level the guide lists the colors in the board image, how much of the picture each color covers, and how many separate runs it forms. That tells you which color is slowest to clear and which ones are scattered across the picture. Color names are read from the image, so they may not match the names used in the game.</p>
+        </details>
+        <details>
+          <summary>Why do I keep getting stuck on the same level?</summary>
+          <p>Most stuck runs come from spending sorting space too early. A cube placed for the wrong reason still takes up a slot, and later cubes of that color then have nowhere to go. Keep one slot free, finish the stack in front of the trail, and restart before the board becomes unreadable.</p>
+        </details>
+        <details>
+          <summary>Does Colony Flow! work offline?</summary>
+          <p>Yes. Once installed, the game can be played fully offline with no timers or online requirements during normal play. The guide site needs a connection to load its level pages and YouTube videos.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>What the Colony Flow Guide covers</h2>
+        <p class="lead">
+          <a href="https://colony-flow.org/" target="_blank" rel="noopener">colony-flow.org</a>
+          is a fan-made guide with video walkthroughs, measured board breakdowns, 40-level range navigation, featured levels, and a daily level log.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>1,842</b><span>Video walkthroughs</span></div>
+          <div class="stat"><b>1,874</b><span>Level numbers covered</span></div>
+          <div class="stat"><b>40 levels</b><span>Per navigation block</span></div>
+          <div class="stat"><b>Free</b><span>No registration required</span></div>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px">
+          <div class="card">
+            <h3>Level library</h3>
+            <p>Find a board and video by level number. <a href="https://colony-flow.org/levels" target="_blank" rel="noopener">Open the level library →</a></p>
+          </div>
+          <div class="card">
+            <h3>Featured levels</h3>
+            <p>The boards players search for most, including Levels 244, 1230, and 170. <a href="https://colony-flow.org/featured" target="_blank" rel="noopener">Browse featured solutions →</a></p>
+          </div>
+          <div class="card">
+            <h3>Daily level log</h3>
+            <p>New walkthroughs are announced in the blog as ranges, such as Levels 1854–1874. <a href="https://colony-flow.org/blog" target="_blank" rel="noopener">Read the guide blog →</a></p>
+          </div>
+        </div>
+        <p class="lead" style="margin-top: 16px">
+          The <a href="https://colony-flow.org/download" target="_blank" rel="noopener">download page</a>
+          also lists the store links, version, install count, and rating for both platforms.
+        </p>
+      </section>
+
+      <section>
+        <h2>More puzzle guides</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>🐜 Food Hunt: Pixel Puzzle</h3>
+            <p>Release ants to eat matching pixels and reveal a food-themed picture. <a href="food-hunt.html">Read the Food Hunt guide →</a></p>
+          </div>
+          <div class="card">
+            <h3>🐱 Meowdoku</h3>
+            <p>A cat-themed logic puzzle with Sudoku constraints. <a href="meowdoku.html">Read the Meowdoku guide →</a></p>
+          </div>
+          <div class="card">
+            <h3>🏖️ Sand Blocks: Drop Puzzle</h3>
+            <p>Pull colored sand into matching slots. <a href="sand-blocks.html">Read the Sand Blocks guide →</a></p>
+          </div>
+          <div class="card">
+            <h3>🧩 Block Out! - Color Sort Puzzle</h3>
+            <p>Slide colored blocks into matching doors. <a href="block-out.html">Read the Block Out guide →</a></p>
+          </div>
+          <div class="card">
+            <h3>🚌 Bus Traffic Fever!</h3>
+            <p>Match passengers to colored buses and keep a station slot open. <a href="bus-traffic-fever.html">Read the Bus Traffic Fever guide →</a></p>
+          </div>
+        </div>
+        <p class="lead" style="margin-top: 16px">
+          Browse the <a href="casualgames.html">CasualGames guide hub overview</a> for more casual puzzle games and level libraries.
+        </p>
+      </section>
+
+      <div class="cta">
+        <h2>Stuck on a colony mission? Watch the solution</h2>
+        <p>Find your board by level number, watch the opening taps, then return to the game with a clear route.</p>
+        <a class="btn" href="https://colony-flow.org/levels" target="_blank" rel="noopener">Visit colony-flow.org →</a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          This page is an independent English guide to Colony Flow!. Solutions and game data come from
+          <a href="https://colony-flow.org/" target="_blank" rel="noopener">colony-flow.org</a>.
+        </p>
+        <p>Not an official site. Colony Flow! is developed by ABI Games, and related assets belong to their respective owners.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -78,6 +78,7 @@ Each hash is a **192-character hex string** (768 bits = 256 bits × 3 channels: 
 ├── food-hunt.html          # Food Hunt: Pixel Puzzle guide landing page (links to food-hunt.org)
 ├── block-out.html          # Block Out! - Color Sort Puzzle guide landing page (links to block-out.org)
 ├── bus-traffic-fever.html  # Bus Traffic Fever! guide landing page (links to bus-traffic-fever.com)
+├── colony-flow.html        # Colony Flow! guide landing page (links to colony-flow.org)
 ├── phash-worker.js         # Standalone Web Worker for pHash computation
 ├── server.js               # Minimal static file server (Node.js)
 ├── level-hashes.json       # Precomputed hash database
@@ -97,6 +98,7 @@ Each hash is a **192-character hex string** (768 bits = 256 bits × 3 channels: 
 - Food Hunt: Pixel Puzzle Guide: [https://food-hunt.org](https://food-hunt.org)
 - Block Out! - Color Sort Puzzle Guide: [https://block-out.org](https://block-out.org)
 - Bus Traffic Fever! Guide: [https://bus-traffic-fever.com](https://bus-traffic-fever.com)
+- Colony Flow! Guide: [https://colony-flow.org](https://colony-flow.org)
 - Other Casual Games Guide: [https://mobilecasualgames.com](https://mobilecasualgames.com)
 - CasualGames hub intro page: [casualgames.html](casualgames.html)
 
